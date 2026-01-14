@@ -55,31 +55,6 @@ export const createUser=   async(req,res)=>{
     }
 }
 
-     export const postUser=(req,res)=>{
-        try {
-            const {fullname ,password,phone,email}=req.body 
+     
+    
 
-
-    User.create({
-        email : email,
-        phone : "9823453850",
-        password : password,
-        fullname : fullname
-
-    })
-     res.json({
-        message :"user created successfully",
-        people : {
-            name: "ramesh",
-            address :"dhankuta"
-        }
-
-     })
-    }catch (error){
-   console.log("error ocured",error.message);
-        res.status(400).json({
-            message : "error occured to  find user",
-            error : error.message
-        })
-    }
-}

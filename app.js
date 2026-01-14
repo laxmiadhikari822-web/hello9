@@ -4,16 +4,28 @@ import connectDb from './config/Db.js'
 import userRoute from './routes/userRoute.js'
 import authRoute from './routes/authRoute.js'
 import productRoute from './routes/productRoute.js'
+import categoryRoute from './routes/categoryRoute.js'
+
+import cors from 'cors'
+import { orderRoute } from './routes/orderRoute.js'
+// import{configDotenv} from 'dotenv'
+
+
 
 const app =express()
+
+
+    app.use(cors({
+  origin: "http://localhost:5173", // Vite
+  credentials: true
+}))
 app.use(express.json())
 connectDb()
 
 app.use ('/auth',authRoute)
 app.use ('/product',productRoute)
-    
-
-
+app.use('/category',categoryRoute)
+app.use('/order',orderRoute)
 
 // app.get('/',async(req,res)=>{
 //     try {
@@ -108,7 +120,8 @@ app.use ('/product',productRoute)
 //     })
     
 
-app.use('/wow',userRoute)
+// app.use('/wow',userRoute)
+// app.use('/auth',productRoute)
 
 
 
@@ -125,10 +138,3 @@ app.listen (3700,()=>{
 
 
 
-echo "# hello9" >> README.md
-git init
-git add.
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/laxmiadhikari822-web/hello9.git
-git push -u origin main

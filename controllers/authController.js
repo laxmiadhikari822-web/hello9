@@ -1,6 +1,9 @@
 import User from "../models/User.js"
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
+import{otpGen}from "../utils/generator.js"
+import { sendMail } from "../Services/sendMail.js"
+import Otp from "../models/Otp.js"
 
 
 export const register =async(req,res)=>{
@@ -25,11 +28,31 @@ export const register =async(req,res)=>{
 
 
 
+     const emailExit =await Otp.findOne({email})
+     const otp=await otpGen()
 
-    return res.status(200).json({ 
-        message:"user created successfully",
-        data:data
+     if(emailExit){
+        await Otp.findOneAndUpdate({email},{
+        otp: otp,
+        isUsed :false
+     })
+    }else {
+        await Otp.create ({
+            email:email,
+            otp:otp,
+            isUsed:false
+        })
+    }
+    await sendMail(otp,email)
+   return res.status(200).json({ 
+        message:"verification mail.send successfully",
+        data
     })
+
+    // return res.status(200).json({
+    //     message:"register succesfully",
+    //     data:data
+    // })
 
 
          } catch (error) {
